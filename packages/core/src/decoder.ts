@@ -186,6 +186,8 @@ export class Decoder {
     return decoderMethod(this);
   }
 
+  // oxlint 1.98 does not see calls made through TYPE_DECODERS (`d.decodeX()`), so it reports these as unused.
+  /* oxlint-disable no-unused-private-class-members */
   private decodeBool(): Result<boolean, DecodeError> {
     if (this.remaining < 1) {
       return err(DecodeError.unexpectedEnd(1, this.remaining));
@@ -519,6 +521,7 @@ export class Decoder {
       value: DecodedValue;
     }>);
   }
+  /* oxlint-enable no-unused-private-class-members */
 }
 
 /**
